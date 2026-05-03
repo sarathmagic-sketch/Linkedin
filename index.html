@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0f1e">
+<title>LinkedIn Launch — Checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0f1e;
+  --bg2: #111827;
+  --bg3: #1a2236;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e2e8f0;
+  --text2: #8892a4;
+  --text3: #3a4558;
+  --blue: #3b82f6;
+  --blue-l: rgba(59,130,246,0.12);
+  --gold: #f59e0b;
+  --gold-l: rgba(245,158,11,0.12);
+  --green: #10b981;
+  --green-l: rgba(16,185,129,0.12);
+  --purple: #8b5cf6;
+  --purple-l: rgba(139,92,246,0.12);
+  --red: #ef4444;
+  --r: 12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
+
+/* HEADER */
+.app-header{
+  background:linear-gradient(180deg,var(--bg2) 0%,transparent 100%);
+  padding:48px 20px 20px;
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.app-header .eyebrow{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--blue);margin-bottom:2px;}
+.app-header h1{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.04em;line-height:1;}
+.app-header .subtitle{font-size:12px;color:var(--text2);margin-top:4px;}
+
+/* PROGRESS BAR */
+.progress-wrap{padding:14px 20px 0;background:rgba(10,15,30,0.8);backdrop-filter:blur(20px);position:sticky;top:91px;z-index:49;border-bottom:1px solid var(--border);}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.progress-top .pct{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--gold);}
+.progress-top .count{font-size:12px;color:var(--text2);}
+.progress-bar{height:4px;background:var(--bg3);border-radius:2px;margin-bottom:14px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:2px;transition:width .4s ease;}
+
+/* PHASE TABS */
+.phase-tabs{display:flex;gap:6px;padding:0 20px 14px;overflow-x:auto;position:sticky;top:155px;z-index:48;background:rgba(10,15,30,0.9);backdrop-filter:blur(20px);}
+.phase-tabs::-webkit-scrollbar{display:none;}
+.phase-tab{flex-shrink:0;font-size:11px;font-weight:600;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.phase-tab.active{background:var(--blue-l);border-color:var(--blue);color:var(--blue);}
+.phase-tab .tab-pct{opacity:.7;margin-left:4px;}
+
+/* CONTENT */
+.content{padding:16px 20px 100px;}
+
+/* PHASE BLOCK */
+.phase-block{display:none;}
+.phase-block.visible{display:block;}
+
+.phase-intro{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:14px;}
+.phase-intro .p-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+.phase-intro p{font-size:13px;color:var(--text2);line-height:1.6;}
+
+/* SECTION */
+.section{margin-bottom:20px;}
+.section-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.section-header .s-icon{font-size:16px;}
+.section-header h3{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--text);}
+.section-header .s-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;margin-left:auto;}
+
+/* CHECKLIST ITEM */
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px;cursor:pointer;transition:all .2s;user-select:none;}
+.check-item:active{transform:scale(.99);}
+.check-item.done{opacity:.5;}
+.check-item.done .check-text{text-decoration:line-through;color:var(--text3);}
+.check-box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--border2);background:var(--bg3);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:13px;}
+.check-item.done .check-box{background:var(--green);border-color:var(--green);}
+.check-content{flex:1;}
+.check-text{font-size:13px;line-height:1.5;color:var(--text);}
+.check-sub{font-size:11px;color:var(--text2);margin-top:3px;line-height:1.5;}
+.check-tag{display:inline-block;font-size:10px;font-weight:600;padding:1px 7px;border-radius:10px;margin-top:5px;}
+.tag-blue{background:var(--blue-l);color:var(--blue);}
+.tag-gold{background:var(--gold-l);color:var(--gold);}
+.tag-green{background:var(--green-l);color:var(--green);}
+.tag-purple{background:var(--purple-l);color:var(--purple);}
+
+/* COMPANY CARD */
+.company-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:8px;cursor:pointer;transition:border-color .2s;}
+.company-card:hover{border-color:var(--border2);}
+.company-card.done{opacity:.5;}
+.company-card .c-header{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.company-card .c-check{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--border2);background:var(--bg3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s;}
+.company-card.done .c-check{background:var(--green);border-color:var(--green);}
+.company-card .c-name{font-size:14px;font-weight:600;}
+.company-card .c-type{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;margin-left:auto;}
+.company-card .c-desc{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:8px;}
+.company-card .c-action{font-size:11px;color:var(--blue);font-weight:500;}
+
+/* PERSON CARD */
+.person-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:6px;cursor:pointer;transition:border-color .2s;}
+.person-card.done{opacity:.5;}
+.person-card .p-header{display:flex;align-items:center;gap:10px;}
+.person-card .p-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border2);background:var(--bg3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .2s;}
+.person-card.done .p-check{background:var(--blue);border-color:var(--blue);}
+.person-card .p-name{font-size:13px;font-weight:600;}
+.person-card .p-role{font-size:11px;color:var(--text2);margin-top:1px;}
+.person-card .p-why{font-size:11px;color:var(--text3);margin-top:6px;line-height:1.5;}
+
+/* POST CARD */
+.post-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:8px;cursor:pointer;transition:border-color .2s;}
+.post-card.done{opacity:.5;}
+.post-card .post-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.post-card .post-check{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--border2);background:var(--bg3);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s;}
+.post-card.done .post-check{background:var(--purple);border-color:var(--purple);}
+.post-card .post-title{font-size:13px;font-weight:600;line-height:1.4;}
+.post-card .post-theme{font-size:11px;color:var(--text2);margin-top:3px;}
+.post-card .post-preview{font-size:12px;color:var(--text2);line-height:1.6;padding:10px 12px;background:var(--bg3);border-radius:8px;font-style:italic;}
+
+/* CELEBRATION */
+.celebration{display:none;text-align:center;padding:30px 20px;background:var(--bg2);border:1px solid rgba(16,185,129,.3);border-radius:var(--r);margin-bottom:16px;}
+.celebration.show{display:block;}
+.celebration .cel-icon{font-size:48px;margin-bottom:8px;}
+.celebration h3{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--green);letter-spacing:.04em;}
+.celebration p{font-size:13px;color:var(--text2);margin-top:6px;}
+
+/* WEEKLY RHYTHM */
+.rhythm-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:8px;}
+.rhythm-card h4{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.rhythm-item{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2);line-height:1.5;}
+.rhythm-item:last-child{border-bottom:none;}
+.rhythm-item .r-time{font-weight:600;color:var(--text);width:80px;flex-shrink:0;font-size:11px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg3);border:1px solid var(--border2);border-radius:30px;padding:10px 20px;font-size:13px;font-weight:500;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:200;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="eyebrow">LinkedIn Launch Plan</div>
+  <h1>BUILD YOUR PRESENCE</h1>
+  <div class="subtitle">Tap any item to mark complete — progress saves automatically</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top">
+    <span class="pct" id="pct-label">0%</span>
+    <span class="count" id="count-label">0 / 0 completed</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+</div>
+
+<div class="phase-tabs" id="phase-tabs"></div>
+
+<div class="content" id="content"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let done = {};
+try { done = JSON.parse(localStorage.getItem('li_done') || '{}'); } catch(e){}
+function save(){ try{ localStorage.setItem('li_done', JSON.stringify(done)); }catch(e){} }
+
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const PHASES = [
+  {
+    id: 'p1',
+    label: 'Week 1',
+    sublabel: 'Profile & Setup',
+    color: 'blue',
+    intro: 'Your first week is about building the foundation. Do not post anything yet. Just set up your profile, follow companies, and start listening to the conversation happening in your target industry.',
+    sections: [
+      {
+        icon: '👤',
+        title: 'Day 1 — Build Your Profile',
+        tag: 'One-time setup',
+        tagType: 'tag-blue',
+        items: [
+          { id: 'p1_1', text: 'Go to linkedin.com and create your account', sub: 'Sign up with your personal email. Choose a strong password.' },
+          { id: 'p1_2', text: 'Upload a professional photo', sub: 'Civilian clothes, good lighting, slight smile. No uniform. This is non-negotiable — profiles without photos are ignored.' },
+          { id: 'p1_3', text: 'Set your headline', sub: 'Copy exactly: "Systems Thinker | Aviation & Operational Decision-Making | Learning AI | Interested in Defence Tech & Human-Machine Collaboration"' },
+          { id: 'p1_4', text: 'Write your About section (5 paragraphs)', sub: 'Use the draft from your career planning notes. Opens with: "I have spent my career operating complex systems in high-stakes environments..." Do NOT mention IAF, rank, or aircraft.' },
+          { id: 'p1_5', text: 'Add your Experience entry', sub: 'Title: "Aviation Professional | High-Performance Operational Environment | 2018–Present". No employer name. No platform name.' },
+          { id: 'p1_6', text: 'Add your Education', sub: 'BSc Computer Science — National Defence Academy, 2014–2017. CS50P — Harvard (In Progress, 2026). AI for Everyone — DeepLearning.AI (Completed, 2026).' },
+          { id: 'p1_7', text: 'Add Skills to your profile', sub: 'Add: Systems Thinking, Decision Making Under Uncertainty, Aviation, Risk Assessment, Artificial Intelligence, Complex Systems, Leadership, C++, Python (Learning)' },
+        ]
+      },
+      {
+        icon: '🏢',
+        title: 'Day 2 — Follow Target Companies',
+        tag: 'Search & follow',
+        tagType: 'tag-gold',
+        items: [
+          { id: 'p1_c1', text: 'Follow ideaForge Technology', sub: 'Search "ideaForge Technology" → Click company page → Click Follow', isCompany: true },
+          { id: 'p1_c2', text: 'Follow Tonbo Imaging', sub: 'India\'s leading EO/IR defence sensor company', isCompany: true },
+          { id: 'p1_c3', text: 'Follow Skylark Drones', sub: 'Military drone operations and iDEX winner', isCompany: true },
+          { id: 'p1_c4', text: 'Follow Dhruva Space', sub: 'Fast-growing NewSpace company with defence applications', isCompany: true },
+          { id: 'p1_c5', text: 'Follow Pixxel India', sub: 'Hyperspectral satellite imaging — ISR applications', isCompany: true },
+          { id: 'p1_c6', text: 'Follow Tata Advanced Systems Limited', sub: 'Prime contractor to IAF — stable employer', isCompany: true },
+          { id: 'p1_c7', text: 'Follow NewSpace Research and Technologies', sub: 'AI-enabled autonomous swarming systems', isCompany: true },
+          { id: 'p1_c8', text: 'Follow Palantir Technologies', sub: 'Global AI company — Deployment Strategist roles', isCompany: true },
+          { id: 'p1_c9', text: 'Follow CAE Inc', sub: 'Global flight simulation — military training roles', isCompany: true },
+          { id: 'p1_c10', text: 'Follow Shield AI', sub: 'AI pilot company — direct domain expert roles', isCompany: true },
+          { id: 'p1_c11', text: 'Follow Elbit Systems', sub: 'Israeli defence company with India engagement', isCompany: true },
+          { id: 'p1_c12', text: 'Follow War on the Rocks', sub: 'Best defence analysis publication — follow their page', isCompany: true },
+          { id: 'p1_c13', text: 'Follow CNAS (Center for a New American Security)', sub: 'Top US defence think tank — Paul Scharre\'s organisation', isCompany: true },
+          { id: 'p1_c14', text: 'Follow iDEX India', sub: 'Ministry of Defence startup programme — track what is being funded', isCompany: true },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p2',
+    label: 'Week 1 cont.',
+    sublabel: 'People & Network',
+    color: 'gold',
+    intro: 'Now find and follow key people. Do not send connection requests to strangers yet — just follow them so their content appears in your feed. You are in listening mode this week.',
+    sections: [
+      {
+        icon: '👥',
+        title: 'Day 3 — Follow Key People',
+        tag: 'Search by name',
+        tagType: 'tag-gold',
+        items: [
+          { id: 'p2_p1', text: 'Follow Paul Scharre', sub: 'Author of Army of None and Four Battlegrounds. Works at CNAS. Posts regularly about autonomous weapons. Most important person to follow.' },
+          { id: 'p2_p2', text: 'Follow Ajai Shukla', sub: 'India\'s most respected defence journalist. Posts about IAF procurement and policy.' },
+          { id: 'p2_p3', text: 'Follow Ankit Mehta', sub: 'Co-founder and CEO of ideaForge. Posts about drone policy and defence tech India.' },
+          { id: 'p2_p4', text: 'Follow Arvind Lakshmikumar', sub: 'CEO of Tonbo Imaging. Technically deep, posts about EO/IR and defence.' },
+          { id: 'p2_p5', text: 'Follow Awais Ahmed', sub: 'CEO of Pixxel. Young founder, active on LinkedIn about space tech.' },
+          { id: 'p2_p6', text: 'Search "Indian Air Force veteran defence tech" and follow 3 people', sub: 'Find former IAF officers who have transitioned into defence tech or corporate roles. These are your most valuable connections — they have already done what you are planning.' },
+        ]
+      },
+      {
+        icon: '🤝',
+        title: 'Day 4 — First Connections (People You Know)',
+        tag: 'People you know personally',
+        tagType: 'tag-green',
+        items: [
+          { id: 'p2_k1', text: 'Connect with 5 NDA batchmates already on LinkedIn', sub: 'Search their names directly. No note needed for people you know personally.' },
+          { id: 'p2_k2', text: 'Connect with 5 colleagues from your service career', sub: 'Current or past colleagues. Any branch, any rank.' },
+          { id: 'p2_k3', text: 'Connect with anyone from your professional life outside the IAF', sub: 'Vendors, trainers, anyone you have interacted with professionally.' },
+          { id: 'p2_k4', text: 'Reach 15 total connections this week', sub: 'Starting with people you know gives you a credible foundation before you reach out to strangers.' },
+        ]
+      },
+      {
+        icon: '💬',
+        title: 'Day 5 — First Engagement',
+        tag: 'Comment on someone\'s post',
+        tagType: 'tag-purple',
+        items: [
+          { id: 'p2_e1', text: 'Read Paul Scharre\'s 3 most recent posts fully', sub: 'Go to his profile. Read carefully. Understand his tone and arguments.' },
+          { id: 'p2_e2', text: 'Leave your first comment on any post in your feed', sub: 'Must be 2-3 sentences minimum. Add a perspective or ask a genuine question. NOT "great post!" Example: "The distinction between nominal and meaningful human oversight seems critical here. In any high-pressure operational environment the question is not just whether a human CAN override the system but whether the cognitive and time conditions exist for that override to be a real decision. Has this distinction made its way into formal governance frameworks?"' },
+          { id: 'p2_e3', text: 'Leave one more comment on a different post', sub: 'Different person, different topic. Build the habit of daily engagement from Day 1.' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p3',
+    label: 'Week 1 cont.',
+    sublabel: 'Outreach & First Post',
+    color: 'purple',
+    intro: 'Final days of Week 1. You will send your first connection requests to strangers and publish your first post. Both feel uncomfortable the first time. Do them anyway.',
+    sections: [
+      {
+        icon: '📨',
+        title: 'Day 6 — First Outreach to Strangers',
+        tag: 'Personalised requests',
+        tagType: 'tag-purple',
+        items: [
+          { id: 'p3_o1', text: 'Find the LinkedIn profile of Ankit Mehta (ideaForge CEO)', sub: 'Search "Ankit Mehta ideaForge" in the search bar.' },
+          { id: 'p3_o2', text: 'Send connection request to Ankit Mehta with personalised note', sub: 'Note (max 300 characters): "Hi Ankit — I came across ideaForge\'s work on military UAS and found your focus on operational requirements genuinely interesting. I have a background in aviation systems and am exploring the defence tech space as I approach a career transition. Would value connecting."' },
+          { id: 'p3_o3', text: 'Find and send request to one BD or Sales leader at any target company', sub: 'Go to any target company\'s People tab. Filter by "Business Development" or "Sales". Send a personalised note referencing their specific work.' },
+          { id: 'p3_o4', text: 'Find and send request to one former military officer now in defence tech', sub: 'Search "Indian Air Force defence technology" or "veteran defence startup India". Connect with someone who has already made the transition you are planning.' },
+        ]
+      },
+      {
+        icon: '✍️',
+        title: 'Day 7 — Your First Post',
+        tag: 'Post on Tuesday or Wednesday morning',
+        tagType: 'tag-blue',
+        items: [
+          { id: 'p3_post1', text: 'Write and publish your first LinkedIn post', sub: 'Topic: Authorisation without understanding in AI systems. Use the draft below. Post between 8am and 10am on a Tuesday or Wednesday.', isPost: true, postTitle: 'Post 1 — AI Authorisation vs Understanding', postTheme: 'AI systems design — human oversight', postPreview: '"When a human approves an AI-generated recommendation, two very different things could be happening. One: the human genuinely understands what the AI is recommending and why. Two: the human is approving something they cannot fully interrogate, under time pressure, because questioning the system feels costly. From the outside, both look identical. The human is \'in the loop\' in both cases. But only one of them is meaningful oversight. This is the central design challenge of any AI system deployed in a high-stakes environment. The question is not whether there is a human in the loop. It is whether that human actually understands what they are approving. Has anyone working on AI interface design thought about how to make this distinction visible in real-time?"' },
+          { id: 'p3_r1', text: 'Check back during the day and respond to every comment', sub: 'Even if only one person comments — respond thoughtfully within a few hours. This signals that you are engaged and builds the relationship.' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p4',
+    label: 'Month 1',
+    sublabel: 'Weeks 2-4',
+    color: 'green',
+    intro: 'Week 1 is done. Now build the rhythm. Two posts per week, daily commenting, weekly connection requests. This is the engine that runs for the next 12 months.',
+    sections: [
+      {
+        icon: '📅',
+        title: 'Week 2 Posts',
+        tag: 'Tuesday + Thursday',
+        tagType: 'tag-purple',
+        items: [
+          { id: 'p4_post1', text: 'Post 2 — Learning Python after a decade away', sub: 'Tuesday. Topic: rebuilding technical fluency. Key insight: mental models do not atrophy the way syntax does. What we call technical experience is often just syntax — the reasoning transfers.', isPost: true, postTitle: 'Post 2 — Rebuilding Technical Fluency', postTheme: 'Learning in public', postPreview: '"I started learning Python this month after a decade away from programming. My background is computer science but I expected it to feel like starting from scratch. It did not. The concepts came back quickly. What I needed to rebuild was fluency, not understanding. This made me think about a broader point — how much of what we call technical experience is actually domain-specific syntax, and how much is transferable reasoning that can be rebuilt quickly with the right foundation?"' },
+          { id: 'p4_post2', text: 'Post 3 — What aviation teaches about task saturation and AI', sub: 'Thursday. Topic: AI decision support systems solve the wrong problem. Task saturation is not about insufficient information — it is about insufficient prioritisation.', isPost: true, postTitle: 'Post 3 — Task Saturation and AI', postTheme: 'AI systems design — operational perspective', postPreview: '"There is a concept in aviation called task saturation — the point where the number of things demanding your attention exceeds your capacity to process them. The solution is not to process faster. The solution is a hierarchy — a pre-established priority order for which tasks matter most. Many AI decision support systems are designed to solve the wrong problem. They try to give operators more information faster. But task saturation is not a problem of insufficient information. An AI system that floods a human operator with more data during a high-pressure situation is not solving the problem. It is amplifying it."' },
+          { id: 'p4_w2c', text: 'Comment on 5 posts this week (1 per day minimum)', sub: 'Each comment must be 2-3 sentences. Add value — a perspective, a question, a relevant point. Never just "great post."' },
+          { id: 'p4_w2r', text: 'Send 2 more connection requests with personalised notes', sub: 'Use the template: reference something specific about their work, mention your aviation/systems background, mention career transition.' },
+        ]
+      },
+      {
+        icon: '📅',
+        title: 'Week 3 Posts',
+        tag: 'Tuesday + Thursday',
+        tagType: 'tag-purple',
+        items: [
+          { id: 'p4_post3', text: 'Post 4 — Aviation and AI governance: the same problem', sub: 'Tuesday. Topic: Aviation spent 50 years solving human-machine teaming. AI governance is solving the same problem in a different context. The tools are different. The underlying question is identical.', isPost: true, postTitle: 'Post 4 — Aviation solved this problem first', postTheme: 'AI governance — operational perspective', postPreview: '"Aviation spent fifty years figuring out how to build systems where humans and machines work together safely — where automation takes on tasks it is better suited to while preserving human authority over decisions requiring judgment. The field produced crew resource management, checklists, and human factors engineering. AI governance is trying to solve the same problem in a different context. The question of how much authority to delegate to an automated system, how to maintain meaningful human oversight — these are aviation problems before they are AI problems. I am curious whether the people building AI governance frameworks are drawing on aviation\'s hard-won lessons."' },
+          { id: 'p4_post4', text: 'Post 5 — The generalist advantage', sub: 'Thursday. Topic: CEOs talk about generalists who transfer mental models across domains. Deep specialists optimise within known frameworks. Generalists ask the questions specialists have stopped asking.', isPost: true, postTitle: 'Post 5 — The Generalist Advantage', postTheme: 'Systems thinking — transferable skills', postPreview: '"Several technology leaders make a similar point: the most valuable people in complex organisations are often not the deepest specialists but people who transfer mental models across domains. Deep specialists optimise within known frameworks. Generalists with serious domain experience in one field tend to ask the questions that specialists have stopped asking — because they have stopped noticing the assumptions built into their frameworks. The people building AI systems have deep ML expertise. What many lack is firsthand experience of the operational environments their systems are meant to serve. The gap between what AI systems can do in controlled conditions and what they do in operational reality is partly a domain expertise problem."' },
+          { id: 'p4_w3c', text: 'Comment on 5 posts this week', sub: 'Try to comment on posts by people at your target companies specifically this week.' },
+          { id: 'p4_w3r', text: 'Send 2 more connection requests', sub: 'Focus this week on BD and sales leaders at Indian defence tech companies.' },
+        ]
+      },
+      {
+        icon: '📅',
+        title: 'Week 4',
+        tag: 'First month close',
+        tagType: 'tag-green',
+        items: [
+          { id: 'p4_post5', text: 'Post 6 — React to something in the AI/defence news', sub: 'Find a recent announcement — a new autonomous system, a policy document, a company funding round. React with operational insight only you can provide.', isPost: true, postTitle: 'Post 6 — News reaction post', postTheme: 'Current events — operational perspective', postPreview: 'Find something current from War on the Rocks, CNAS, or LinkedIn feed. Write 150-200 words reacting to it with your operational perspective. Start with the specific thing you are reacting to. End with a question.' },
+          { id: 'p4_w4c', text: 'Comment on 5 posts this week', sub: 'Daily habit now established.' },
+          { id: 'p4_w4r', text: 'Send 2 more connection requests', sub: 'You should now have 20-25 total connections by end of Month 1.' },
+          { id: 'p4_review', text: 'Month 1 Review — Check your numbers', sub: 'By end of Month 1 you should have: 6 posts published, 20+ connections, 20+ comments left on others\' posts, 3-5 connection requests accepted by people at target companies.' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p5',
+    label: 'Month 2',
+    sublabel: 'First Conversations',
+    color: 'blue',
+    intro: 'Month 2 is when LinkedIn shifts from broadcasting to conversing. You will send your first direct messages asking for real conversations. This is the highest-leverage activity on LinkedIn.',
+    sections: [
+      {
+        icon: '📩',
+        title: 'First Direct Message Outreach',
+        tag: 'One conversation per month',
+        tagType: 'tag-blue',
+        items: [
+          { id: 'p5_m1', text: 'Identify one person at a target company to message for a conversation', sub: 'Best candidates: founders of Indian defence startups, or former military officers now in defence tech. They are most likely to respond positively to your background.' },
+          { id: 'p5_m2', text: 'Send the conversation request message', sub: 'Message template: "Hi [Name] — thanks for connecting. I have been following [Company]\'s work on [specific thing] with genuine interest. I am a former aviation professional with a systems background, approaching a career transition in early 2027. I am not reaching out about specific roles — I am trying to understand the landscape better from people building in this space. Would you be open to a 20-minute call at some point? Happy to work around your schedule completely."' },
+          { id: 'p5_m3', text: 'If they agree — have the conversation and take notes', sub: 'Before the call: prepare 3-4 genuine questions about their work. After the call: write 5 bullet points of what you learned in your Obsidian or Notion notes.' },
+          { id: 'p5_m4', text: 'After the conversation — write a LinkedIn post about what you learned', sub: 'Do not name the person without permission. Write about the insight you gained. "Had a conversation with someone building [type of technology] this week. The thing that surprised me most was..." This signals active engagement to your network.' },
+        ]
+      },
+      {
+        icon: '✍️',
+        title: 'Month 2 — Weekly Posts',
+        tag: 'Continue Tuesday + Thursday',
+        tagType: 'tag-purple',
+        items: [
+          { id: 'p5_post1', text: 'Post — Human in the loop: why the phrase is almost meaningless', sub: '"Human in the loop" describes everything from genuine human authority to rubber-stamp approval. The question to ask: under what conditions could the human actually override the system, and what would it cost them to do so?', isPost: true, postTitle: 'Post — Human in the Loop Problem', postTheme: 'AI governance precision', postPreview: '"The phrase \'human in the loop\' has become almost meaningless. It describes everything from a human who reviews an AI recommendation before action, to a human who theoretically could intervene but in practice never does because the system moves faster than human reaction time. A better question: under what conditions could the human actually override the system\'s recommendation, and what would it cost them — in time, in social pressure, in operational consequence — to do so? If override is theoretically possible but practically unlikely, the human is not meaningfully in the loop. They are providing legal cover for a decision the system has already made."' },
+          { id: 'p5_post2', text: 'Post — ML learning update: what gradient descent taught me', sub: 'Explain gradient descent using a pilot correction analogy. When a pilot is off course, the correction is proportional to the error. Gradient descent works identically. Systems thinking transfers.', isPost: true, postTitle: 'Post — Gradient Descent as Pilot Correction', postTheme: 'Learning in public — ML concept explained through aviation', postPreview: '"I am studying gradient descent — the algorithm that helps ML models improve by adjusting parameters in the direction that reduces error. The mathematical description sounds abstract. But the logic felt immediately familiar. When a pilot is off course, the correction is proportional to the error. Overcorrect and you create oscillation. Undercorrect and you converge too slowly. Gradient descent works exactly this way. The learning rate is the size of the correction step. The engineers who designed gradient descent probably did not have aviation in mind. But the problem they were solving is the same problem. Systems thinking really does transfer across domains."' },
+          { id: 'p5_post3', text: 'Post — First long-form article (600-900 words)', sub: 'Title: "Why Human in the Loop Needs to Be Replaced — and What Should Come Next." Expand the post above into a full article. Publish as LinkedIn Article (different from a regular post — click Write Article instead of Start a Post).', isPost: true, postTitle: 'First LinkedIn Article', postTheme: 'AI governance — 600-900 word piece', postPreview: 'Structure: Open with a specific operational scenario (no sensitive details). Explain why current governance language is imprecise. Propose a more useful framework — distinguish between nominal and meaningful human oversight. Close with design implications. This article establishes you as a serious thinker on this topic.' },
+          { id: 'p5_cont', text: 'Continue daily commenting and weekly connection requests', sub: 'Target: 40-50 total connections by end of Month 2. 5 comments per week minimum.' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p6',
+    label: 'Months 3-6',
+    sublabel: 'Building Depth',
+    color: 'purple',
+    intro: 'By Month 3 you have a live profile, consistent posting history, and real conversations starting. Now you deepen — better content, more conversations, and begin signalling your transition.',
+    sections: [
+      {
+        icon: '📈',
+        title: 'Months 3-4 — Deepen the Content',
+        tag: 'Concept explanation posts',
+        tagType: 'tag-purple',
+        items: [
+          { id: 'p6_1', text: 'Post — Explain an ML concept through an aviation analogy', sub: 'Options: Overfitting = training for the test range, not the real battlefield. Adversarial examples = electronic warfare against AI. Model uncertainty = the difference between "I don\'t know" and confident wrong answers.' },
+          { id: 'p6_2', text: 'Post — What adversarial AI means operationally', sub: 'Connect adversarial machine learning (feeding AI false data to manipulate outputs) to your operational understanding of electronic warfare and deception. This is your most technically sophisticated and operationally credible content.' },
+          { id: 'p6_3', text: 'Post — Indian defence tech: what is being built and why it matters', sub: 'Survey post. What you have learned from following the Indian defence tech ecosystem for 3 months. What companies are building what. What gaps exist. What surprised you.' },
+          { id: 'p6_4', text: 'Have 3 total industry conversations by end of Month 4', sub: 'One per month. Each one should produce: a LinkedIn post about what you learned, new understanding of the landscape, and ideally a referral to one more person to talk to.' },
+          { id: 'p6_5', text: 'Publish one LinkedIn Article per month in Months 3-4', sub: 'Each 600-900 words. Topics from your four content pillars. Longer form than posts — this is where you establish intellectual credibility.' },
+        ]
+      },
+      {
+        icon: '📈',
+        title: 'Months 5-6 — Signal the Transition',
+        tag: 'Begin transition narrative',
+        tagType: 'tag-gold',
+        items: [
+          { id: 'p6_6', text: 'Post in Month 5 — The transition narrative (first signal)', sub: '"I have been spending the last several months building at the intersection of operational experience and artificial intelligence. As I approach a career transition later this year, I am clear about what I want to do: contribute operational domain expertise to organisations building autonomous systems. I am not trying to become an engineer. I am trying to be the person who helps engineers build systems that actually work in the environments they are designed for. If you are working on autonomous systems or defence technology — I would welcome a conversation."' },
+          { id: 'p6_7', text: 'Reach 100 total connections by end of Month 6', sub: '~4 new connections per week. Mix of: Indian defence tech people, former military in corporate roles, AI and defence content creators, people at Palantir/CAE/L3Harris.' },
+          { id: 'p6_8', text: 'Have 6 total industry conversations by end of Month 6', sub: 'One per month. By Month 6 some of these should be with people who have hiring authority at target companies — not just individual contributors.' },
+          { id: 'p6_9', text: 'Update your Featured section with your best 2-3 posts', sub: 'By Month 6 you have 25+ posts. Pin your best 2-3 to the Featured section at the top of your profile. These are the first things a hiring manager sees when they visit your profile.' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p7',
+    label: 'Month 9-12',
+    sublabel: 'Full Transition',
+    color: 'green',
+    intro: 'The final stretch. Your retirement is approaching. LinkedIn shifts from relationship-building to active job search. Everything you have built over 8 months now converts into conversations and applications.',
+    sections: [
+      {
+        icon: '🎯',
+        title: 'Month 9 — Active Transition',
+        tag: 'Job search begins',
+        tagType: 'tag-green',
+        items: [
+          { id: 'p7_1', text: 'Post the full transition narrative', sub: 'More explicit than Month 5. Name the types of roles you are looking for. Name the sectors. End with: "If you are building in this space and think an operational domain expert would add value — I would genuinely like to talk."' },
+          { id: 'p7_2', text: 'Begin direct applications to target companies', sub: 'Combine LinkedIn outreach with formal applications. Message the hiring manager directly on LinkedIn the same day you submit a formal application. Reference your LinkedIn content — "I have been writing about this topic for the past 8 months — link in my profile."' },
+          { id: 'p7_3', text: 'Attend Aero India 2027 (February)', sub: 'Every Indian defence tech company will be there. Prepare 3 specific conversations you want to have. Collect business cards. Follow up on LinkedIn within 24 hours of each conversation.' },
+          { id: 'p7_4', text: 'Have 10+ total industry conversations by end of Month 9', sub: 'By now some should be converting to actual interviews or referrals.' },
+        ]
+      },
+      {
+        icon: '🏆',
+        title: 'April 2027 — Retirement Announcement',
+        tag: 'The full story goes public',
+        tagType: 'tag-gold',
+        items: [
+          { id: 'p7_retire', text: 'Post your retirement announcement', sub: 'This is the post where your full story becomes visible for the first time. Your rank, your aircraft, your years of service — all of it. By this point you have 12 months of content behind you. Your audience knows who you are. This post is the reveal. Draft: "After nine years as a fighter pilot on the SEPECAT Jaguar, I am beginning the next chapter. [Describe what you did]. Over the past year I have been building toward what comes next — studying AI, writing about autonomous systems and human-machine teaming, engaging with the defence tech community. I am now actively looking for roles at the intersection of operational domain expertise and AI. If you have read what I have been writing — you have a sense of how I think. If that thinking is useful to what you are building — I would very much like to talk."', isPost: true, postTitle: 'Retirement Announcement Post', postTheme: 'The full story — publicly visible for the first time', postPreview: 'After nine years as a fighter pilot on the SEPECAT Jaguar, I am beginning the next chapter. I flew operationally, led multi-aircraft formations, planned and executed missions where the margin for error was zero, and served in institutional roles that gave me a view of how large complex organisations make decisions under uncertainty. Over the past year I have been quietly building toward what comes next — studying ML, writing about AI governance and human-machine teaming, engaging with the defence technology community building the systems that will define how humans and machines work together in operational environments. I am now actively looking for opportunities at the intersection of operational domain expertise and AI. If you have read what I have been writing over the past year, you have a sense of how I think. If that thinking is useful to what you are building — I would very much like to talk.' },
+          { id: 'p7_cv', text: 'Your CV is ready and circulating', sub: 'By retirement your CV should already be with at least 5 people at target companies — shared through LinkedIn conversations, not cold applications.' },
+          { id: 'p7_final', text: 'Target: first civilian job offer within 90 days of retirement', sub: 'April, May, June 2027. The conversations you started in Month 3 are the applications you close in Month 12. This is why LinkedIn is built over 12 months, not started in Month 11.' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p8',
+    label: 'Weekly Rhythm',
+    sublabel: 'The ongoing habit',
+    color: 'blue',
+    intro: 'This is the sustainable weekly rhythm that runs every single week for 12 months. Bookmark this tab. Come back every week.',
+    sections: [
+      {
+        icon: '🔁',
+        title: 'Your Non-Negotiable Weekly Habits',
+        tag: 'Every week without exception',
+        tagType: 'tag-blue',
+        items: [
+          { id: 'p8_daily', text: '✅ Daily (10 min): Read feed + leave 1 comment', sub: 'Open LinkedIn. Scroll 5 minutes. Find one post worth commenting on. Write 2-3 sentences that add genuine value. This is the single most important daily habit.' },
+          { id: 'p8_post', text: '✅ Tuesday or Wednesday: Publish your weekly post', sub: 'Post between 8am-10am. Use the content pillars: (1) Decision-making under uncertainty (2) AI and autonomous systems — operational perspective (3) Learning in public (4) Systems thinking as transferable skill. Rotate through all four.' },
+          { id: 'p8_connect', text: '✅ Friday: Send 1 personalised connection request', sub: 'One person per week at a target company. Personalised note referencing their specific work. Never send a generic connection request.' },
+          { id: 'p8_message', text: '✅ Monthly: Send 1 direct message requesting a conversation', sub: 'Use the conversation request template. One per month minimum. Two per month from Month 4 onwards.' },
+          { id: 'p8_share', text: '✅ Weekly: Share 1 article with a 2-sentence reaction', sub: 'From War on the Rocks, CNAS, or your LinkedIn feed. Share it with a 2-sentence personal perspective. Low effort, maintains visibility on days you are not posting original content.' },
+        ]
+      }
+    ]
+  }
+];
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function getAllItemIds() {
+  const ids = [];
+  PHASES.forEach(phase => {
+    phase.sections.forEach(section => {
+      section.items.forEach(item => ids.push(item.id));
+    });
+  });
+  return ids;
+}
+
+function updateProgress() {
+  const all = getAllItemIds();
+  const completed = all.filter(id => done[id]).length;
+  const pct = all.length > 0 ? Math.round(completed/all.length*100) : 0;
+  document.getElementById('pct-label').textContent = pct + '%';
+  document.getElementById('count-label').textContent = completed + ' / ' + all.length + ' completed';
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  // Update phase tab percentages
+  PHASES.forEach(phase => {
+    const phaseIds = [];
+    phase.sections.forEach(s => s.items.forEach(i => phaseIds.push(i.id)));
+    const phaseDone = phaseIds.filter(id => done[id]).length;
+    const phasePct = phaseIds.length > 0 ? Math.round(phaseDone/phaseIds.length*100) : 0;
+    const tab = document.getElementById('tab-' + phase.id);
+    if (tab) {
+      const pctEl = tab.querySelector('.tab-pct');
+      if (pctEl) pctEl.textContent = phaseDone > 0 ? phasePct + '%' : '';
+    }
+  });
+}
+
+function getPhaseColor(color) {
+  const map = { blue: '#3b82f6', gold: '#f59e0b', green: '#10b981', purple: '#8b5cf6' };
+  return map[color] || '#3b82f6';
+}
+
+function renderPhaseTabs() {
+  const container = document.getElementById('phase-tabs');
+  container.innerHTML = PHASES.map((p, i) => `
+    <div class="phase-tab ${i===0?'active':''}" id="tab-${p.id}" onclick="switchPhase('${p.id}')">
+      ${p.label}<br><span style="font-size:10px;opacity:.7">${p.sublabel}</span>
+      <span class="tab-pct"></span>
+    </div>
+  `).join('');
+}
+
+let currentPhase = PHASES[0].id;
+
+function switchPhase(id) {
+  currentPhase = id;
+  document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  document.querySelectorAll('.phase-block').forEach(b => b.classList.remove('visible'));
+  document.getElementById('block-'+id).classList.add('visible');
+  window.scrollTo(0, 0);
+}
+
+function renderContent() {
+  const container = document.getElementById('content');
+  container.innerHTML = PHASES.map(phase => `
+    <div class="phase-block ${phase.id === PHASES[0].id ? 'visible' : ''}" id="block-${phase.id}">
+      <div class="phase-intro">
+        <div class="p-label" style="color:${getPhaseColor(phase.color)}">${phase.label} — ${phase.sublabel}</div>
+        <p>${phase.intro}</p>
+      </div>
+      ${phase.sections.map(section => renderSection(section)).join('')}
+    </div>
+  `).join('');
+}
+
+function renderSection(section) {
+  return `
+    <div class="section">
+      <div class="section-header">
+        <span class="s-icon">${section.icon}</span>
+        <h3>${section.title}</h3>
+        <span class="s-badge ${section.tagType}">${section.tag}</span>
+      </div>
+      ${section.items.map(item => renderItem(item)).join('')}
+    </div>
+  `;
+}
+
+function renderItem(item) {
+  const isDone = !!done[item.id];
+  if (item.isPost) {
+    return `
+      <div class="post-card ${isDone?'done':''}" onclick="toggleItem('${item.id}')">
+        <div class="post-header">
+          <div class="post-check">${isDone?'✓':''}</div>
+          <div>
+            <div class="post-title">${item.text}</div>
+            <div class="post-theme">${item.postTheme}</div>
+          </div>
+        </div>
+        <div class="post-preview">${item.postPreview}</div>
+        ${item.sub ? `<div style="font-size:11px;color:var(--text3);margin-top:8px">${item.sub}</div>` : ''}
+      </div>`;
+  }
+  if (item.isCompany) {
+    return `
+      <div class="company-card ${isDone?'done':''}" onclick="toggleItem('${item.id}')">
+        <div class="c-header">
+          <div class="c-check">${isDone?'✓':''}</div>
+          <div class="c-name">${item.text.replace('Follow ','')}</div>
+          <span class="c-type tag-blue">Follow</span>
+        </div>
+        <div class="c-desc">${item.sub}</div>
+        <div class="c-action">Search on LinkedIn → Click company page → Click Follow</div>
+      </div>`;
+  }
+  return `
+    <div class="check-item ${isDone?'done':''}" onclick="toggleItem('${item.id}')">
+      <div class="check-box">${isDone?'✓':''}</div>
+      <div class="check-content">
+        <div class="check-text">${item.text}</div>
+        ${item.sub ? `<div class="check-sub">${item.sub}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function toggleItem(id) {
+  done[id] = !done[id];
+  save();
+  // Re-render current phase
+  const phase = PHASES.find(p => p.id === currentPhase);
+  if (phase) {
+    const block = document.getElementById('block-' + currentPhase);
+    block.innerHTML = `
+      <div class="phase-intro">
+        <div class="p-label" style="color:${getPhaseColor(phase.color)}">${phase.label} — ${phase.sublabel}</div>
+        <p>${phase.intro}</p>
+      </div>
+      ${phase.sections.map(section => renderSection(section)).join('')}
+    `;
+  }
+  updateProgress();
+  if (done[id]) showToast('Marked complete ✓');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderPhaseTabs();
+renderContent();
+updateProgress();
+</script>
+</body>
+</html>
